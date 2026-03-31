@@ -1,0 +1,21 @@
+{% load i18n %}
+<div class="top-bar">
+    <div class="container">
+        <div>
+            <a href="mailto:info@research.uz">info@research.uz</a> |
+            <a href="tel:+998712345678">+998 71 234 56 78</a>
+        </div>
+        <div class="lang-switcher">
+            {% for lang_code, lang_name in LANGUAGES %}
+            <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="{{ lang_code }}">
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="{% if current_language == lang_code %}active{% endif %}">
+                    {{ lang_code|upper }}
+                </button>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+</div>

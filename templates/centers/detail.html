@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ center.name }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'center_list' %}">{% trans "Markazlar" %}</a> /
+            {{ center.name }}
+        </div>
+        <h1>{{ center.name }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-body">
+            {% if center.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ center.image.url }}" alt="{{ center.name }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <h2>{% trans "Missiya" %}</h2>
+            <p>{{ center.mission|linebreaksbr }}</p>
+
+            <h2>{% trans "Maqsad va vazifalar" %}</h2>
+            <p>{{ center.goals|linebreaksbr }}</p>
+
+            {% if center.structure %}
+            <h2>{% trans "Tashkiliy tuzilma" %}</h2>
+            <p>{{ center.structure|linebreaksbr }}</p>
+            {% endif %}
+
+            {% if center.development_plan %}
+            <h2>{% trans "Rivojlanish rejasi" %}</h2>
+            <p>{{ center.development_plan|linebreaksbr }}</p>
+            {% endif %}
+
+            {% if center.charter_pdf %}
+            <h2>{% trans "Nizom" %}</h2>
+            <a href="{{ center.charter_pdf.url }}" class="pdf-link" target="_blank">
+                &#128196; {% trans "Nizomni yuklab olish (PDF)" %}
+            </a>
+            {% endif %}
+
+            <div style="margin-top: 20px;">
+                <span class="badge badge-primary">{% trans "Tashkil topgan" %}: {{ center.founded_year }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

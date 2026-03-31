@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'news_list' %}">{% trans "Yangiliklar" %}</a> /
+            {{ article.title|truncatewords:5 }}
+        </div>
+        <h1>{{ article.title }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-body">
+            <div style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; align-items: center;">
+                <span class="badge badge-primary">{{ article.get_category_display }}</span>
+                <span style="color: var(--text-gray); font-size: 0.9rem;">{{ article.published_date|date:"d F Y, H:i" }}</span>
+                <span style="color: var(--text-light); font-size: 0.85rem;">&#128065; {{ article.views }}</span>
+            </div>
+
+            {% if article.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ article.image.url }}" alt="{{ article.title }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <div>{{ article.content|linebreaksbr }}</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+root@urduuz:~# docker ps 
+CONTAINER ID   IMAGE                              COMMAND                   CREATED        STATUS                 PORTS                                                                   NAMES
+d2fcf0bf8aa2   denta-klass-frontend               "docker-entrypoint.s…"    6 days ago     Up 6 days              3000/tcp                                                                denta-klass-frontend-1
+99dd83ba7df1   denta-klass-celerybeat             "celery -A config be…"    6 days ago     Up 6 days              8000/tcp                                                                denta-klass-celerybeat-1
+a2cdf9f1ee03   denta-klass-backend                "sh -c 'python manag…"    6 days ago     Up 6 days              8000/tcp                                                                denta-klass-backend-1
+c34b6685d6ee   denta-klass-celery                 "celery -A config wo…"    6 days ago     Up 6 days              8000/tcp                                                                denta-klass-celery-1
+1428a07104a2   nginx:alpine                       "/docker-entrypoint.…"    2 weeks ago    Up 6 days              0.0.0.0:8001->80/tcp, [::]:8001->80/tcp                                 denta-klass-nginx-1
+cc059ef96482   redis:7-alpine                     "docker-entrypoint.s…"    2 weeks ago    Up 2 weeks (healthy)   6379/tcp                                                                denta-klass-redis-1
+3cce3fbab5d4   postgres:16-alpine                 "docker-entrypoint.s…"    2 weeks ago    Up 2 weeks (healthy)   5432/tcp                                                                denta-klass-db-1
+c7e4e265f90f   kirim-chiqim-monitoring-frontend   "/docker-entrypoint.…"    2 weeks ago    Up 2 weeks             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp                                 kirim-chiqim-monitoring-frontend-1
+cdde6cd03635   kirim-chiqim-monitoring-bot        "python manage.py bot"    2 weeks ago    Up 2 weeks             8000/tcp                                                                kirim-chiqim-monitoring-bot-1
+731cd0f4fc78   kirim-chiqim-monitoring-backend    "/bin/sh -c 'sh -c \"…"   2 weeks ago    Up 2 weeks             8000/tcp                                                                kirim-chiqim-monitoring-backend-1
+d16a5000b0c1   postgres:16-alpine                 "docker-entrypoint.s…"    2 weeks ago    Up 2 weeks (healthy)   5432/tcp                                                                kirim-chiqim-monitoring-db-1
+b6bfe30aaa9a   sharaga-frontend                   "/docker-entrypoint.…"    2 weeks ago    Up 2 weeks             0.0.0.0:8888->80/tcp, [::]:8888->80/tcp                                 sharaga-frontend-1
+9c2f947a30d3   sharaga-backend                    "docker-entrypoint.s…"    2 weeks ago    Up 2 weeks             0.0.0.0:7777->7777/tcp, [::]:7777->7777/tcp                             sharaga-backend-1
+2bf0f9096714   postgres:15-alpine                 "docker-entrypoint.s…"    2 weeks ago    Up 2 weeks (healthy)   0.0.0.0:5435->5432/tcp, [::]:5435->5432/tcp                             sharaga-postgres-1
+f2376d663f63   filebrowser/filebrowser:v2.57.0    "tini -- /init.sh"        7 weeks ago    Up 2 weeks (healthy)   80/tcp, 127.0.0.1:40071->8082/tcp                                       file-browser
+a92c5d7440a7   docker.n8n.io/n8nio/n8n            "tini -- /docker-ent…"    2 months ago   Up 2 weeks             0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp                             n8n_server
+8592f6fc272b   caddy:latest                       "caddy run --config …"    4 months ago   Up 2 weeks             443/tcp, 2019/tcp, 443/udp, 0.0.0.0:32768->80/tcp, [::]:32768->80/tcp   Caddy_webserver

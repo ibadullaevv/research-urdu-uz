@@ -1,0 +1,40 @@
+{% load i18n %}
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>{% trans "Ilmiy-innovatsion markaz" %}</h3>
+                <p>{% trans "Ilg'or tadqiqotlar va innovatsion ishlanmalar markazi. Ilm-fan va sanoat integratsiyasi." %}</p>
+            </div>
+            <div class="footer-col">
+                <h3>{% trans "Sahifalar" %}</h3>
+                <ul>
+                    <li><a href="{% url 'center_list' %}">{% trans "Markazlar" %}</a></li>
+                    <li><a href="{% url 'direction_list' %}">{% trans "Tadqiqot yo'nalishlari" %}</a></li>
+                    <li><a href="{% url 'laboratory_list' %}">{% trans "Laboratoriyalar" %}</a></li>
+                    <li><a href="{% url 'project_list' %}">{% trans "Loyihalar" %}</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>{% trans "Ilmiy faoliyat" %}</h3>
+                <ul>
+                    <li><a href="{% url 'result_list' %}">{% trans "Ilmiy natijalar" %}</a></li>
+                    <li><a href="{% url 'innovation_list' %}">{% trans "Innovatsiyalar" %}</a></li>
+                    <li><a href="{% url 'partner_list' %}">{% trans "Hamkorlik" %}</a></li>
+                    <li><a href="{% url 'news_list' %}">{% trans "Yangiliklar" %}</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>{% trans "Aloqa" %}</h3>
+                <ul>
+                    <li>+998 71 234 56 78</li>
+                    <li>info@research.uz</li>
+                    <li><a href="{% url 'contact' %}">{% trans "Biz bilan bog'laning" %}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 {% trans "Ilmiy-innovatsion markaz. Barcha huquqlar himoyalangan." %}
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ lab.name }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'laboratory_list' %}">{% trans "Laboratoriyalar" %}</a> /
+            {{ lab.name }}
+        </div>
+        <h1>{{ lab.name }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-body">
+            {% if lab.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ lab.image.url }}" alt="{{ lab.name }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <h2>{% trans "Laboratoriya haqida" %}</h2>
+            <p>{{ lab.description|linebreaksbr }}</p>
+
+            {% if lab.directions.all %}
+            <h2>{% trans "Ilmiy yo'nalishlar" %}</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                {% for d in lab.directions.all %}
+                <a href="{% url 'direction_detail' d.slug %}" class="badge badge-primary" style="text-decoration: none;">{{ d.name }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if lab.center %}
+            <h2>{% trans "Markaz" %}</h2>
+            <p><a href="{% url 'center_detail' lab.center.slug %}" class="btn btn-sm btn-outline">{{ lab.center.name }}</a></p>
+            {% endif %}
+
+            <!-- Equipment -->
+            {% if lab.equipment_set.all %}
+            <h2>{% trans "Asbob-uskunalar" %}</h2>
+            <div class="cards-grid">
+                {% for eq in lab.equipment_set.all %}
+                <div class="card">
+                    {% if eq.image %}
+                    <div class="card-img">
+                        <img src="{{ eq.image.url }}" alt="{{ eq.name }}">
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h3>{{ eq.name }}</h3>
+                        {% if eq.description %}<p>{{ eq.description }}</p>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Staff -->
+            {% if lab.staff_set.all %}
+            <h2>{% trans "Xodimlar" %}</h2>
+            <div class="staff-grid">
+                {% for person in lab.staff_set.all %}
+                <div class="staff-card">
+                    {% if person.photo %}
+                    <img src="{{ person.photo.url }}" alt="{{ person.full_name }}">
+                    {% else %}
+                    <div class="no-photo">&#128100;</div>
+                    {% endif %}
+                    <h4>{{ person.full_name }}</h4>
+                    <p>{{ person.position }}</p>
+                    {% if person.degree %}<p><em>{{ person.degree }}</em></p>{% endif %}
+                    {% if person.email %}<p style="font-size: 0.8rem;">{{ person.email }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

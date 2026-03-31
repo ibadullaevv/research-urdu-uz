@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Tadqiqot yo'nalishlari" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Tadqiqot yo'nalishlari" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Tadqiqot yo'nalishlari" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="icon-cards">
+            {% for d in directions %}
+            <a href="{% url 'direction_detail' d.slug %}" class="icon-card">
+                <div class="icon">{% if d.icon %}{{ d.icon }}{% else %}&#9881;{% endif %}</div>
+                <h3>{{ d.name }}</h3>
+                <p>{{ d.description|truncatewords:20 }}</p>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128269;</div>
+                <p>{% trans "Hozircha yo'nalishlar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

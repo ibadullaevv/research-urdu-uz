@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Bosh sahifa" %} — {% trans "Ilmiy-innovatsion markaz" %}{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+{% for banner in banners %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>{{ banner.title }}</h1>
+            {% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+        </div>
+    </div>
+</section>
+{% empty %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>{% trans "Ilg'or tadqiqotlar markazi" %}</h1>
+            <p>{% trans "Ilm-fan va innovatsiyalar integratsiyasi" %}</p>
+        </div>
+    </div>
+</section>
+{% endfor %}
+
+<!-- About -->
+{% if about %}
+<section class="section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>{{ about.title }}</h3>
+                <p>{{ about.description }}</p>
+            </div>
+            {% if about.image %}
+            <div class="about-img">
+                <img src="{{ about.image.url }}" alt="{{ about.title }}">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Research Directions -->
+{% if directions %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "Tadqiqot yo'nalishlari" %}</h2>
+            <p>{% trans "Asosiy ilmiy yo'nalishlar" %}</p>
+        </div>
+        <div class="icon-cards">
+            {% for d in directions %}
+            <a href="{% url 'direction_detail' d.slug %}" class="icon-card">
+                <div class="icon">{% if d.icon %}{{ d.icon }}{% else %}&#9881;{% endif %}</div>
+                <h3>{{ d.name }}</h3>
+                <p>{{ d.description|truncatewords:15 }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Laboratories -->
+{% if laboratories %}
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "Laboratoriyalar" %}</h2>
+            <p>{% trans "Zamonaviy ilmiy laboratoriyalar" %}</p>
+        </div>
+        <div class="cards-grid">
+            {% for lab in laboratories %}
+            <a href="{% url 'laboratory_detail' lab.slug %}" class="card">
+                <div class="card-img">
+                    {% if lab.image %}
+                    <img src="{{ lab.image.url }}" alt="{{ lab.name }}">
+                    {% else %}
+                    &#128300;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ lab.name }}</h3>
+                    <p>{{ lab.description|truncatewords:20 }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Active Grants -->
+{% if grants %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "Amalga oshirilayotgan grantlar" %}</h2>
+        </div>
+        <div class="cards-grid">
+            {% for project in grants %}
+            <a href="{% url 'project_detail' project.slug %}" class="card">
+                <div class="card-body">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-primary">{{ project.get_project_type_display }}</span>
+                        <span>{{ project.start_year }}{% if project.end_year %} — {{ project.end_year }}{% endif %}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Results -->
+{% if results %}
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "So'nggi ilmiy natijalar" %}</h2>
+        </div>
+        <div class="cards-grid">
+            {% for r in results %}
+            <a href="{% url 'result_detail' r.slug %}" class="card">
+                <div class="card-body">
+                    <h3>{{ r.title|truncatewords:12 }}</h3>
+                    <p>{{ r.authors }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-accent">{{ r.get_result_type_display }}</span>
+                        <span>{{ r.year }}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- News -->
+{% if news_list %}
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-title">
+            <h2>{% trans "Yangiliklar" %}</h2>
+        </div>
+        <div class="cards-grid">
+            {% for news in news_list %}
+            <a href="{% url 'news_detail' news.slug %}" class="card">
+                <div class="card-img">
+                    {% if news.image %}
+                    <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                    {% else %}
+                    &#128240;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ news.title }}</h3>
+                    <p>{{ news.content|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-primary">{{ news.get_category_display }}</span>
+                        <span>{{ news.published_date|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

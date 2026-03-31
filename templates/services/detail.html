@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ service.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'service_list' %}">{% trans "Xizmatlar" %}</a> /
+            {{ service.title }}
+        </div>
+        <h1>{{ service.title }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        <div class="detail-body">
+            {% if service.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ service.image.url }}" alt="{{ service.title }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <p>{{ service.description|linebreaksbr }}</p>
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="sidebar-box">
+                <h3>{% trans "Ma'lumotlar" %}</h3>
+                <ul class="contact-info-list">
+                    {% if service.price %}
+                    <li>
+                        <div><strong>{% trans "Narxi" %}:</strong><br><span class="badge badge-accent" style="font-size: 1rem;">{{ service.price }}</span></div>
+                    </li>
+                    {% endif %}
+                    {% if service.laboratory %}
+                    <li>
+                        <div>
+                            <strong>{% trans "Laboratoriya" %}:</strong><br>
+                            <a href="{% url 'laboratory_detail' service.laboratory.slug %}" class="btn btn-sm btn-outline" style="margin-top: 4px;">{{ service.laboratory.name }}</a>
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="sidebar-box">
+                <h3>{% trans "Buyurtma berish" %}</h3>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 12px;">{% trans "Ushbu xizmat bo'yicha murojaat qilish uchun biz bilan bog'laning." %}</p>
+                <a href="{% url 'contact' %}" class="btn btn-accent" style="width: 100%; text-align: center;">{% trans "Aloqa" %}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Innovatsion ishlanmalar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Innovatsion ishlanmalar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Innovatsiyalar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="filters">
+            <a href="{% url 'innovation_list' %}" class="filter-btn {% if not selected_type %}active{% endif %}">{% trans "Barchasi" %}</a>
+            <a href="?type=patent" class="filter-btn {% if selected_type == 'patent' %}active{% endif %}">{% trans "Patentlar" %}</a>
+            <a href="?type=industry" class="filter-btn {% if selected_type == 'industry' %}active{% endif %}">{% trans "Sanoat" %}</a>
+            <a href="?type=commercial" class="filter-btn {% if selected_type == 'commercial' %}active{% endif %}">{% trans "Tijorat" %}</a>
+            <a href="?type=prototype" class="filter-btn {% if selected_type == 'prototype' %}active{% endif %}">{% trans "Tajriba namunasi" %}</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for item in innovations %}
+            <a href="{% url 'innovation_detail' item.slug %}" class="card">
+                <div class="card-img">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                    {% else %}
+                    &#128161;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-accent">{{ item.get_innovation_type_display }}</span>
+                        <span>{{ item.year }}</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128161;</div>
+                <p>{% trans "Hozircha ishlanmalar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

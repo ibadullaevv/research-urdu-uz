@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ innovation.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'innovation_list' %}">{% trans "Innovatsiyalar" %}</a> /
+            {{ innovation.title|truncatewords:5 }}
+        </div>
+        <h1>{{ innovation.title }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-body">
+            {% if innovation.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ innovation.image.url }}" alt="{{ innovation.title }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <p>{{ innovation.description|linebreaksbr }}</p>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <span class="badge badge-accent">{{ innovation.get_innovation_type_display }}</span>
+                <span class="badge badge-primary">{{ innovation.year }}</span>
+                {% if innovation.laboratory %}
+                <a href="{% url 'laboratory_detail' innovation.laboratory.slug %}" class="badge badge-success" style="text-decoration: none;">{{ innovation.laboratory.name }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

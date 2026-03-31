@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Xizmatlar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Xizmatlar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Xizmatlar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="cards-grid">
+            {% for service in services %}
+            <a href="{% url 'service_detail' service.slug %}" class="card">
+                <div class="card-img">
+                    {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    {% else %}
+                    &#128736;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        {% if service.price %}<span class="badge badge-accent">{{ service.price }}</span>{% endif %}
+                        {% if service.laboratory %}<span class="badge badge-primary">{{ service.laboratory.name }}</span>{% endif %}
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128736;</div>
+                <p>{% trans "Hozircha xizmatlar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

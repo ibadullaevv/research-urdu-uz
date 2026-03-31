@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Ilmiy loyihalar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Ilmiy loyihalar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Loyihalar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Filters -->
+        <div class="filters">
+            <a href="{% url 'project_list' %}" class="filter-btn {% if not selected_type %}active{% endif %}">{% trans "Barchasi" %}</a>
+            <a href="?type=state" class="filter-btn {% if selected_type == 'state' %}active{% endif %}">{% trans "Davlat grantlari" %}</a>
+            <a href="?type=international" class="filter-btn {% if selected_type == 'international' %}active{% endif %}">{% trans "Xalqaro grantlar" %}</a>
+            <a href="?type=internal" class="filter-btn {% if selected_type == 'internal' %}active{% endif %}">{% trans "Ichki loyihalar" %}</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for project in projects %}
+            <a href="{% url 'project_detail' project.slug %}" class="card">
+                {% if project.image %}
+                <div class="card-img">
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-primary">{{ project.get_project_type_display }}</span>
+                        <span class="badge {% if project.status == 'active' %}badge-success{% elif project.status == 'completed' %}badge-accent{% else %}badge-primary{% endif %}">{{ project.get_status_display }}</span>
+                        <span>{{ project.start_year }}{% if project.end_year %} — {{ project.end_year }}{% endif %}</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128218;</div>
+                <p>{% trans "Hozircha loyihalar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

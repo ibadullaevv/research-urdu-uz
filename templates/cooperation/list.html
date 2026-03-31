@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Hamkorlik" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Hamkorlik" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Hamkorlik" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="filters">
+            <a href="{% url 'partner_list' %}" class="filter-btn {% if not selected_type %}active{% endif %}">{% trans "Barchasi" %}</a>
+            <a href="?type=university" class="filter-btn {% if selected_type == 'university' %}active{% endif %}">{% trans "Universitetlar" %}</a>
+            <a href="?type=institute" class="filter-btn {% if selected_type == 'institute' %}active{% endif %}">{% trans "Ilmiy institutlar" %}</a>
+            <a href="?type=industry" class="filter-btn {% if selected_type == 'industry' %}active{% endif %}">{% trans "Sanoat hamkorlari" %}</a>
+        </div>
+
+        <div class="partners-grid">
+            {% for partner in partners %}
+            <a href="{% url 'partner_detail' partner.slug %}" class="partner-card">
+                {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+                {% else %}
+                <div style="height: 60px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary);">&#127963;</div>
+                {% endif %}
+                <h4>{{ partner.name }}</h4>
+                {% if partner.country %}
+                <div class="country">{{ partner.country }}</div>
+                {% endif %}
+                <span class="badge badge-primary" style="margin-top: 8px;">{{ partner.get_partner_type_display }}</span>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#129309;</div>
+                <p>{% trans "Hozircha hamkorlar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

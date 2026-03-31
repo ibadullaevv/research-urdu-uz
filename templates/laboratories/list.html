@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Laboratoriyalar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Laboratoriyalar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Laboratoriyalar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="cards-grid">
+            {% for lab in laboratories %}
+            <a href="{% url 'laboratory_detail' lab.slug %}" class="card">
+                <div class="card-img">
+                    {% if lab.image %}
+                    <img src="{{ lab.image.url }}" alt="{{ lab.name }}">
+                    {% else %}
+                    &#128300;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ lab.name }}</h3>
+                    <p>{{ lab.description|truncatewords:20 }}</p>
+                    {% if lab.center %}
+                    <div class="card-meta">
+                        <span class="badge badge-primary">{{ lab.center.name }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128300;</div>
+                <p>{% trans "Hozircha laboratoriyalar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

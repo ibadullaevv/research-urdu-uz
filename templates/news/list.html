@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Yangiliklar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Yangiliklar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Yangiliklar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="filters">
+            <a href="{% url 'news_list' %}" class="filter-btn {% if not selected_category %}active{% endif %}">{% trans "Barchasi" %}</a>
+            <a href="?category=seminar" class="filter-btn {% if selected_category == 'seminar' %}active{% endif %}">{% trans "Seminarlar" %}</a>
+            <a href="?category=conference" class="filter-btn {% if selected_category == 'conference' %}active{% endif %}">{% trans "Konferensiyalar" %}</a>
+            <a href="?category=grant" class="filter-btn {% if selected_category == 'grant' %}active{% endif %}">{% trans "Grant yutuqlari" %}</a>
+            <a href="?category=defense" class="filter-btn {% if selected_category == 'defense' %}active{% endif %}">{% trans "Himoyalar" %}</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for news in news_list %}
+            <a href="{% url 'news_detail' news.slug %}" class="card">
+                <div class="card-img">
+                    {% if news.image %}
+                    <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                    {% else %}
+                    &#128240;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ news.title }}</h3>
+                    <p>{{ news.content|truncatewords:20 }}</p>
+                    <div class="card-meta">
+                        <span class="badge badge-primary">{{ news.get_category_display }}</span>
+                        <span>{{ news.published_date|date:"d.m.Y" }}</span>
+                        <span>&#128065; {{ news.views }}</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#128240;</div>
+                <p>{% trans "Hozircha yangiliklar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

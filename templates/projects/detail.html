@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'project_list' %}">{% trans "Loyihalar" %}</a> /
+            {{ project.title|truncatewords:5 }}
+        </div>
+        <h1>{{ project.title }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        <div class="detail-body">
+            {% if project.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <h2>{% trans "Loyiha haqida" %}</h2>
+            <p>{{ project.description|linebreaksbr }}</p>
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="sidebar-box">
+                <h3>{% trans "Ma'lumotlar" %}</h3>
+                <ul class="contact-info-list">
+                    <li>
+                        <div class="ci-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">&#128203;</div>
+                        <div>
+                            <strong>{% trans "Turi" %}</strong><br>
+                            {{ project.get_project_type_display }}
+                        </div>
+                    </li>
+                    <li>
+                        <div class="ci-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">&#9899;</div>
+                        <div>
+                            <strong>{% trans "Holati" %}</strong><br>
+                            <span class="badge {% if project.status == 'active' %}badge-success{% elif project.status == 'completed' %}badge-accent{% else %}badge-primary{% endif %}">{{ project.get_status_display }}</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="ci-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">&#128197;</div>
+                        <div>
+                            <strong>{% trans "Muddat" %}</strong><br>
+                            {{ project.start_year }}{% if project.end_year %} — {{ project.end_year }}{% endif %}
+                        </div>
+                    </li>
+                    {% if project.leader %}
+                    <li>
+                        <div class="ci-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">&#128100;</div>
+                        <div>
+                            <strong>{% trans "Rahbar" %}</strong><br>
+                            {{ project.leader }}
+                        </div>
+                    </li>
+                    {% endif %}
+                    {% if project.budget %}
+                    <li>
+                        <div class="ci-icon" style="width: 32px; height: 32px; font-size: 0.8rem;">&#128176;</div>
+                        <div>
+                            <strong>{% trans "Byudjet" %}</strong><br>
+                            {{ project.budget }}
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            {% if project.laboratory %}
+            <div class="sidebar-box">
+                <h3>{% trans "Laboratoriya" %}</h3>
+                <a href="{% url 'laboratory_detail' project.laboratory.slug %}" class="btn btn-sm btn-outline" style="width: 100%; text-align: center;">{{ project.laboratory.name }}</a>
+            </div>
+            {% endif %}
+
+            {% if project.direction %}
+            <div class="sidebar-box">
+                <h3>{% trans "Yo'nalish" %}</h3>
+                <a href="{% url 'direction_detail' project.direction.slug %}" class="btn btn-sm btn-outline" style="width: 100%; text-align: center;">{{ project.direction.name }}</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ direction.name }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'direction_list' %}">{% trans "Tadqiqot yo'nalishlari" %}</a> /
+            {{ direction.name }}
+        </div>
+        <h1>{{ direction.name }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container">
+        <div class="detail-body">
+            {% if direction.image %}
+            <div style="margin-bottom: 24px; border-radius: var(--radius); overflow: hidden;">
+                <img src="{{ direction.image.url }}" alt="{{ direction.name }}" style="width: 100%;">
+            </div>
+            {% endif %}
+
+            <p>{{ direction.description|linebreaksbr }}</p>
+
+            {% if laboratories %}
+            <h2>{% trans "Bu yo'nalishda faoliyat yurituvchi laboratoriyalar" %}</h2>
+            <div class="cards-grid">
+                {% for lab in laboratories %}
+                <a href="{% url 'laboratory_detail' lab.slug %}" class="card">
+                    <div class="card-img">
+                        {% if lab.image %}
+                        <img src="{{ lab.image.url }}" alt="{{ lab.name }}">
+                        {% else %}
+                        &#128300;
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h3>{{ lab.name }}</h3>
+                        <p>{{ lab.description|truncatewords:15 }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ result.title }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'result_list' %}">{% trans "Ilmiy natijalar" %}</a> /
+            {{ result.title|truncatewords:5 }}
+        </div>
+        <h1>{{ result.title }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        <div class="detail-body">
+            {% if result.description %}
+            <h2>{% trans "Tavsif" %}</h2>
+            <p>{{ result.description|linebreaksbr }}</p>
+            {% endif %}
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="sidebar-box">
+                <h3>{% trans "Ma'lumotlar" %}</h3>
+                <ul class="contact-info-list">
+                    <li>
+                        <div><strong>{% trans "Mualliflar" %}:</strong><br>{{ result.authors }}</div>
+                    </li>
+                    <li>
+                        <div><strong>{% trans "Turi" %}:</strong><br><span class="badge badge-accent">{{ result.get_result_type_display }}</span></div>
+                    </li>
+                    <li>
+                        <div><strong>{% trans "Yil" %}:</strong><br>{{ result.year }}</div>
+                    </li>
+                    {% if result.journal %}
+                    <li>
+                        <div><strong>{% trans "Jurnal" %}:</strong><br>{{ result.journal }}</div>
+                    </li>
+                    {% endif %}
+                    {% if result.doi_link %}
+                    <li>
+                        <div><a href="{{ result.doi_link }}" target="_blank" class="btn btn-sm btn-accent">DOI &#8599;</a></div>
+                    </li>
+                    {% endif %}
+                    {% if result.file %}
+                    <li>
+                        <div><a href="{{ result.file.url }}" target="_blank" class="pdf-link">&#128196; {% trans "Yuklab olish" %}</a></div>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            {% if result.laboratory %}
+            <div class="sidebar-box">
+                <h3>{% trans "Laboratoriya" %}</h3>
+                <a href="{% url 'laboratory_detail' result.laboratory.slug %}" class="btn btn-sm btn-outline" style="width: 100%; text-align: center;">{{ result.laboratory.name }}</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

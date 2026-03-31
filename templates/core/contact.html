@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Aloqa" %} — {% trans "Ilmiy-innovatsion markaz" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Biz bilan bog'laning" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Aloqa" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div>
+                <h2 style="color: var(--primary); margin-bottom: 20px;">{% trans "Xabar yuborish" %}</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>{% trans "Ismingiz" %}</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>{% trans "Email" %}</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>{% trans "Mavzu" %}</label>
+                        <input type="text" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>{% trans "Xabar" %}</label>
+                        <textarea name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">{% trans "Yuborish" %}</button>
+                </form>
+            </div>
+            <div>
+                {% if contact_info %}
+                <h2 style="color: var(--primary); margin-bottom: 20px;">{% trans "Aloqa ma'lumotlari" %}</h2>
+                <ul class="contact-info-list">
+                    <li>
+                        <div class="ci-icon">&#128205;</div>
+                        <div>
+                            <strong>{% trans "Manzil" %}</strong><br>
+                            {{ contact_info.address }}
+                        </div>
+                    </li>
+                    <li>
+                        <div class="ci-icon">&#128222;</div>
+                        <div>
+                            <strong>{% trans "Telefon" %}</strong><br>
+                            {{ contact_info.phone }}
+                        </div>
+                    </li>
+                    <li>
+                        <div class="ci-icon">&#9993;</div>
+                        <div>
+                            <strong>{% trans "Email" %}</strong><br>
+                            {{ contact_info.email }}
+                        </div>
+                    </li>
+                    {% if contact_info.working_hours %}
+                    <li>
+                        <div class="ci-icon">&#128336;</div>
+                        <div>
+                            <strong>{% trans "Ish vaqti" %}</strong><br>
+                            {{ contact_info.working_hours }}
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
+                {% if contact_info.map_embed %}
+                <div style="margin-top: 20px; border-radius: var(--radius); overflow: hidden;">
+                    {{ contact_info.map_embed|safe }}
+                </div>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

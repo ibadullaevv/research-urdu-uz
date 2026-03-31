@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Ilmiy-innovatsion markazlar" %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{% trans "Ilmiy-innovatsion markazlar" %}</h1>
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> / {% trans "Markazlar" %}
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="cards-grid">
+            {% for center in centers %}
+            <a href="{% url 'center_detail' center.slug %}" class="card">
+                <div class="card-img">
+                    {% if center.image %}
+                    <img src="{{ center.image.url }}" alt="{{ center.name }}">
+                    {% elif center.logo %}
+                    <img src="{{ center.logo.url }}" alt="{{ center.name }}">
+                    {% else %}
+                    &#127963;
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ center.name }}</h3>
+                    <p>{{ center.mission|truncatewords:25 }}</p>
+                    <div class="card-meta">
+                        <span>{% trans "Tashkil topgan" %}: {{ center.founded_year }}</span>
+                    </div>
+                </div>
+            </a>
+            {% empty %}
+            <div class="empty-state">
+                <div class="icon">&#127963;</div>
+                <p>{% trans "Hozircha markazlar mavjud emas" %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

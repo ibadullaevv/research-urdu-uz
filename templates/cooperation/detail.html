@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ partner.name }}{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'home' %}">{% trans "Bosh sahifa" %}</a> /
+            <a href="{% url 'partner_list' %}">{% trans "Hamkorlik" %}</a> /
+            {{ partner.name }}
+        </div>
+        <h1>{{ partner.name }}</h1>
+    </div>
+</div>
+
+<section class="detail-content">
+    <div class="container" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+        <div class="detail-body">
+            {% if partner.description %}
+            <p>{{ partner.description|linebreaksbr }}</p>
+            {% endif %}
+
+            {% if partner.memorandum_set.all %}
+            <h2>{% trans "Memorandumlar" %}</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Nomi" %}</th>
+                        <th>{% trans "Imzolangan sana" %}</th>
+                        <th>{% trans "Fayl" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for memo in partner.memorandum_set.all %}
+                    <tr>
+                        <td>
+                            {{ memo.title }}
+                            {% if memo.description %}<br><small style="color: var(--text-gray);">{{ memo.description }}</small>{% endif %}
+                        </td>
+                        <td>{{ memo.signed_date|date:"d.m.Y" }}</td>
+                        <td>
+                            {% if memo.file %}
+                            <a href="{{ memo.file.url }}" target="_blank" class="pdf-link" style="padding: 4px 10px;">&#128196; PDF</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+
+        <div class="detail-sidebar">
+            <div class="sidebar-box">
+                <h3>{% trans "Ma'lumotlar" %}</h3>
+                {% if partner.logo %}
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" style="max-height: 80px;">
+                </div>
+                {% endif %}
+                <ul class="contact-info-list">
+                    <li>
+                        <div><strong>{% trans "Turi" %}:</strong><br><span class="badge badge-primary">{{ partner.get_partner_type_display }}</span></div>
+                    </li>
+                    {% if partner.country %}
+                    <li>
+                        <div><strong>{% trans "Davlat" %}:</strong><br>{{ partner.country }}</div>
+                    </li>
+                    {% endif %}
+                    {% if partner.website %}
+                    <li>
+                        <div><a href="{{ partner.website }}" target="_blank" class="btn btn-sm btn-outline" style="width: 100%; text-align: center;">{% trans "Veb-sayt" %} &#8599;</a></div>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
